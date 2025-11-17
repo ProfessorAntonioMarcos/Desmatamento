@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- define codificação -->
+  <meta charset="utf-8" />
+  <!-- configura viewport para mobile -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- título da aba -->
+  <title>Desmatamento — Mini Site</title>
+
+  <!-- link para o CSS externo (arquivo: style-desmatamento.css) -->
+  <link rel="stylesheet" href="style-desmatamento.css">
+</head>
+<body>
+  <!-- contêiner central que limita largura e dá padding -->
+  <div class="container">
+
+    <!-- cabeçalho com logo + navegação -->
+    <header>
+      <div class="logo">
+        <!-- marca visual (iniciais) -->
+        <div class="mark">DF</div>
+        <!-- nome textual do site -->
+        <span class="site-name">DesmatamentoFatos</span>
+      </div>
+
+      <!-- navegação simples com âncoras para seções internas -->
+      <nav>
+        <a href="#sobre">Sobre</a>
+        <a href="#causas">Causas</a>
+        <a href="#como-ajudar">Como Ajudar</a>
+      </nav>
+    </header>
+
+    <!-- hero (seção em destaque) -->
+    <section class="hero">
+      <!-- camada interna para contraste do texto sobre a imagem -->
+      <div class="hero-inner">
+        <h1>Desmatamento: o que está em jogo</h1>
+        <p>Perda de floresta significa perda de biodiversidade, recursos hídricos e agravamento das mudanças climáticas.</p>
+        <a class="btn" href="#como-ajudar">Saiba como ajudar</a>
+      </div>
+    </section>
+
+    <!-- main: grid que organiza conteúdo principal e sidebar -->
+    <main>
+      <!-- 
+        .grid -> controla layout principal usando CSS Grid.
+        Em telas pequenas será 1 coluna; em telas maiores será 2 colunas (conteúdo + sidebar).
+      -->
+      <div class="grid">
+
+        <!-- coluna principal (artigos e seções) -->
+        <div class="content-column">
+          <article class="card" id="sobre">
+            <h3>O que é desmatamento?</h3>
+            <p>Desmatamento é a remoção parcial ou total da cobertura florestal em uma área.</p>
+          </article>
+
+          <section>
+            <div class="card" id="causas">
+              <h3>Principais causas</h3>
+              <ul>
+                <li>Agricultura e pecuária extensiva</li>
+                <li>Exploração madeireira ilegal</li>
+                <li>Mineração</li>
+                <li>Expansão urbana e infraestrutura</li>
+              </ul>
+            </div>
+          </section>
+
+          <section>
+            <div class="card">
+              <h3>Impactos</h3>
+              <p>Redução de habitat, extinção de espécies, alteração do ciclo hidrológico, emissões de CO₂ etc.</p>
+            </div>
+          </section>
+
+          <section>
+            <div class="card" id="como-ajudar">
+              <h3>Como ajudar</h3>
+              <ol>
+                <li>Apoiar ONGs de conservação</li>
+                <li>Consumir produtos certificados</li>
+                <li>Incentivar políticas públicas</li>
+                <li>Plantar árvores</li>
+              </ol>
+            </div>
+          </section>
+        </div>
+
+        <!-- sidebar com estatísticas e chamada para ação -->
+        <aside class="sidebar">
+          <div class="card">
+            <h3>Dados rápidos</h3>
+            <div class="stats">
+              <div class="stat"><strong>1,3M</strong><span> ha perdidos/ano</span></div>
+              <div class="stat"><strong>20%</strong><span> perda de habitat</span></div>
+              <div class="stat"><strong>+ CO₂</strong><span> emissões associadas</span></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Faça parte</h3>
+            <div class="cta">
+              <div>
+                <strong>Ajude agora</strong>
+                <p>Pequenas ações somam.</p>
+              </div>
+              <a class="btn" href="#">Doe</a>
+            </div>
+          </div>
+        </aside>
+
+      </div> <!-- fim .grid -->
+    </main>
+
+    <!-- rodapé -->
+    <footer>
+      <div>© <span id="ano"></span> DesmatamentoFatos</div>
+    </footer>
+  </div> <!-- fim .container -->
+
+  <!--
+    Script pequeno que atualiza o ano no rodapé automaticamente.
+    Explicação linha a linha:
+      1) document.getElementById('ano') => seleciona o elemento <span id="ano">
+      2) new Date().getFullYear() => obtém o ano atual como número (ex: 2025)
+      3) .textContent = ... => escreve o ano dentro do span
+    Esse script é executado quando o HTML é carregado.
+  -->
+  <script>
+    document.getElementById('ano').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
